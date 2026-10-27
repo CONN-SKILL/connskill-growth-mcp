@@ -46,7 +46,17 @@ async function freeJson(path) {
 }
 
 // --- discovery: turn the live spec into tool definitions ------------------
+// Paths whose last segment alone is too generic to choose by (Glama TDQS 16.10.2026: "close, site,
+// exchange, jobs require reading descriptions"). Renamed in 0.3.3; every other name is unchanged.
+const TOOL_NAMES = {
+  '/v1/board/jobs': 'board_jobs', '/v1/board/claim': 'board_claim', '/v1/board/deliver': 'board_deliver',
+  '/v1/board/close': 'board_close', '/analytics/v1/site': 'analytics_site', '/analytics/v1/site-renew': 'analytics_site_renew',
+  '/analytics/v1/site-stats': 'analytics_site_stats', '/v1/conformance/prose': 'conformance_prose',
+  '/status.json': 'service_status', '/v1/exchange': 'agent_exchange',
+};
+
 function toolName(path) {
+  if (Object.hasOwn(TOOL_NAMES, path)) return TOOL_NAMES[path];
   // /v1/keyword-metrics -> keyword_metrics ; /smm/v1/smm-order -> smm_order
   const last = path.replace(/^\/+/, '').split('/').pop() || path;
   return last.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').toLowerCase();
@@ -111,9 +121,11 @@ async function buildTools() {
       const security = op.security ?? spec.security;
       const paid = op['x-free'] !== true && !(Array.isArray(security) && security.length === 0);
       const price = priceByPath.get(`${method}:${path}`) ?? priceByPath.get(`*:${path}`);
+      // Many free summaries already end in "(free)"; adding it again produced "(free) (free)".
+      const summary = op.summary || path;
       const priceNote = paid
         ? (price != null ? ` (costs ${price} USDC on Base via x402)` : ' (paid via x402)')
-        : ' (free)';
+        : /\(free\b/i.test(summary) ? '' : ' (free)';
       // MCP tool names must be unique. A path serving several methods (e.g.
       // GET+POST /v1/wishlist) keeps the clean name for POST — the action —
       // and suffixes the rest with their method.
@@ -129,7 +141,7 @@ async function buildTools() {
       }
       tools.push({
         name,
-        description: (op.summary || path) + priceNote,
+        description: summary + priceNote,
         inputSchema: schema,
         _meta: { path, method: method.toUpperCase(), paid, price },
       });

@@ -48,6 +48,7 @@ No account, no API key. Paid calls use **USDC on Base via x402**. Free endpoints
 
 ## Source and published package
 
+Version **0.3.3** gives generic tool names a clear prefix and removes the duplicated "(free)" from tool descriptions. Renamed tools: `jobs`/`jobs_get`, `claim`, `deliver`, `close` are now `board_jobs`/`board_jobs_get`, `board_claim`, `board_deliver`, `board_close`; `site`, `site_renew`, `site_stats` are now `analytics_site`, `analytics_site_renew`, `analytics_site_stats`; `prose` is `conformance_prose`, `status_json` is `service_status`, `exchange` is `agent_exchange`. Endpoints, prices and payment behaviour are unchanged; clients that call these tools by name need the new names.
 Version **0.3.2** adds the keyword-first guide and optional discovery-channel measurement.
 Version **0.3.1** updated the MCP SDK and vulnerable transitive dependencies.
 The payment protocol and spending guards are unchanged from 0.3.0, which introduced the v2 payment client and persistent purchase guards
@@ -81,7 +82,7 @@ Start without a wallet and with payment disabled. For an MCP client that accepts
   "mcpServers": {
     "connskill-growth": {
       "command": "npx",
-      "args": ["-y", "@connskill/mcp-growth-services@0.3.2"],
+      "args": ["-y", "@connskill/mcp-growth-services@0.3.3"],
       "env": { "X402_MAX_USD": "0", "X402_DISCOVERY_SOURCE": "github" }
     }
   }
@@ -109,7 +110,7 @@ supported automatic payment flow.
 
 ## Payment model
 
-The following describes version 0.3.2 and does not apply to earlier 0.2.1 installations.
+The following describes version 0.3.3 and does not apply to earlier 0.2.1 installations.
 
 - **Free endpoints** work with no wallet.
 - **Paid endpoints** need `X402_WALLET_KEY`, the private key of a Base wallet holding
@@ -146,7 +147,7 @@ agent may spend. Never a main wallet.
 
 ## Install
 
-The 0.3.2 source requires Node.js 22 or newer. The lockfile includes runtime dependencies that require Node 22.
+The 0.3.3 source requires Node.js 22 or newer. The lockfile includes runtime dependencies that require Node 22.
 The `npx` examples below select the published npm release; verify its version first.
 To run the checked-in source, use `node` and the absolute path to its `index.mjs`
 after the source setup. Free discovery needs no wallet.

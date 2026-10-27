@@ -6,13 +6,13 @@
     "url": "https://github.com/CONN-SKILL/connskill-growth-mcp",
     "source": "github"
   },
-  "version": "0.3.2",
+  "version": "0.3.3",
   "websiteUrl": "https://agent.connskill.com/keyword-research?ref=mcp-registry",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@connskill/mcp-growth-services",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "transport": {
         "type": "stdio"
       },
