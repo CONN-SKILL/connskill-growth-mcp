@@ -1,6 +1,6 @@
 # CONNSKILL Growth Services MCP
 
-Stand: 27.10.2026. Version 0.3.3 auf GitHub (`023c4d1`) und npm veröffentlicht; npm latest 0.3.3, heruntergeladenes Archiv bytegleich zum lokal gepackten (shasum `34bf49ef`). Das veröffentlichte Paket liefert 78 Tools mit klaren Namen und ohne doppeltes „(free)“. MCP Registry steht noch auf 0.3.2 (separater Schritt). Glama hatte um 12:52 noch die README von 0.3.2. Kein realer Zahlungstest in diesem Distributionsrelease.
+Stand: 27.10.2026. Version 0.3.3 auf GitHub (`023c4d1`) und npm veröffentlicht; npm latest 0.3.3, heruntergeladenes Archiv bytegleich zum lokal gepackten (shasum `34bf49ef`). Das veröffentlichte Paket liefert 78 Tools mit klaren Namen und ohne doppeltes „(free)“. MCP Registry latest 0.3.3 seit 14:03 (Login per GitHub-Gerätecode durch Markus). Glama zeigte um 12:52 und 14:05 noch die README von 0.3.2. Kein realer Zahlungstest in diesem Distributionsrelease.
 
 Vorheriger Stand 16.10.2026: Version 0.3.2 auf GitHub, npm und MCP Registry, npm-Archiv bytegleich zu 114a04f.
 
@@ -12,7 +12,6 @@ MCP-Adapter und portabler Agenten-Skill für die Angebote von [agent.connskill.c
 
 ## Offen
 
-- MCP Registry auf 0.3.3 heben (server.json ist vorbereitet), getrennt freigeben und prüfen.
 - Glama: Übernahme von 0.3.3 (Auto-Release) nachprüfen.
 - Externe Listings auf Ergebnisangebote ausrichten und deren tatsächliche Veröffentlichung prüfen.
 
@@ -36,4 +35,4 @@ MCP-Adapter und portabler Agenten-Skill für die Angebote von [agent.connskill.c
 
 16.10.2026, Kaufstart: README erklärt jetzt den Übergang von kostenlosem Angebot zum einzeln freigegebenen Kauf: sichere lokale Wallet-Konfiguration, Base-USDC, Aufrufgrenze und erforderlicher MCP-Neustart. Gepinntes Beispiel bleibt auf 0.3.2 und startet mit gesperrten Zahlungen. Nur Dokumentation, keine Paketveröffentlichung oder neue Zahlung. Glama-Releasezuordnung weiterhin Gegenstand von Supportticket 146125547.
 
-27.10.2026, Release 0.3.3: Elf generische Tool-Namen ersetzt (z. B. `board_jobs`, `analytics_site`, `service_status`, `agent_exchange`), doppeltes „(free)“ in 25 Beschreibungen entfernt. Push `3cbb73b..023c4d1`, npm publish mit 2FA-Bestätigung durch Markus. Belege: npm dist-tags latest 0.3.3, dist.shasum `34bf49efc6f635c303a6adaddf53e7dbb54d2f21` gleich lokalem Archiv, `cmp` bytegleich, Kontrollprobe 0.3.2 weicht ab; frisch installiertes Paket listet 78 Tools ohne Wallet, 0 doppelte „(free)“. Glama und MCP Registry noch auf 0.3.2.
+27.10.2026, Release 0.3.3: Elf generische Tool-Namen ersetzt (z. B. `board_jobs`, `analytics_site`, `service_status`, `agent_exchange`), doppeltes „(free)“ in 25 Beschreibungen entfernt. Push `3cbb73b..023c4d1`, npm publish mit 2FA-Bestätigung durch Markus. Belege: npm dist-tags latest 0.3.3, dist.shasum `34bf49efc6f635c303a6adaddf53e7dbb54d2f21` gleich lokalem Archiv, `cmp` bytegleich, Kontrollprobe 0.3.2 weicht ab; frisch installiertes Paket listet 78 Tools ohne Wallet, 0 doppelte „(free)“. MCP Registry am selben Tag nachgezogen: `mcp-publisher publish` 13:03:12 UTC, `isLatest` 0.3.3 mit npm-Paket 0.3.3, 0.3.2 nicht mehr latest, Kontrollprobe Version 9.9.9 gibt 404. Glama um 14:05 noch auf 0.3.2 (0 Treffer für 0.3.3, 8 für 0.3.2).
