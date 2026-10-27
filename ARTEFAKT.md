@@ -1,6 +1,8 @@
 # CONNSKILL Growth Services MCP
 
-Stand: 16.10.2026. Version 0.3.2 auf GitHub, npm und MCP Registry veröffentlicht und öffentlich geprüft. Keyword Metrics und modellierte KI-Nachfrage stehen im Einstieg; optionale Kanalangabe ist ausdrücklich selbst gemeldet. npm-Archiv bytegleich zum Quellstand 114a04f. Status `e2e_verified` für Veröffentlichung, kostenlose Discovery und Wallet-Sperre. Glama bleibt bis zur separaten Abnahme auf dem zuletzt bestätigten Stand 0.3.1. Kein realer Zahlungstest in diesem Distributionsrelease.
+Stand: 27.10.2026. Version 0.3.3 auf GitHub (`023c4d1`) und npm veröffentlicht; npm latest 0.3.3, heruntergeladenes Archiv bytegleich zum lokal gepackten (shasum `34bf49ef`). Das veröffentlichte Paket liefert 78 Tools mit klaren Namen und ohne doppeltes „(free)“. MCP Registry steht noch auf 0.3.2 (separater Schritt). Glama hatte um 12:52 noch die README von 0.3.2. Kein realer Zahlungstest in diesem Distributionsrelease.
+
+Vorheriger Stand 16.10.2026: Version 0.3.2 auf GitHub, npm und MCP Registry, npm-Archiv bytegleich zu 114a04f.
 
 Historischer Veröffentlichungsstand 18.09.2026: Version 0.3.0 ist auf GitHub, npm und in der offiziellen MCP Registry veröffentlicht und öffentlich geprüft. Status `e2e_verified` für Veröffentlichung, Paketintegrität und kostenlose MCP-Discovery; bezahlte Lieferung wurde bei dieser Abnahme nicht getestet.
 
@@ -10,6 +12,8 @@ MCP-Adapter und portabler Agenten-Skill für die Angebote von [agent.connskill.c
 
 ## Offen
 
+- MCP Registry auf 0.3.3 heben (server.json ist vorbereitet), getrennt freigeben und prüfen.
+- Glama: Übernahme von 0.3.3 (Auto-Release) nachprüfen.
 - Externe Listings auf Ergebnisangebote ausrichten und deren tatsächliche Veröffentlichung prüfen.
 
 ## Regeln und Ablage
@@ -31,3 +35,5 @@ MCP-Adapter und portabler Agenten-Skill für die Angebote von [agent.connskill.c
 16.10.2026, Keyword-Vertrieb: README, Skill, Paket-, Registry- und Plugintexte auf Keyword Metrics und modellierte KI-Nachfrage ausgerichtet. Optionale X402_DISCOVERY_SOURCE wird als selbst gemeldete Kanalangabe in der MCP-Clientkennung übertragen. Keine Änderung an signierter URL, Kaufkörper oder Zahlungsgrenzen. Synthetischer Test bestätigt Kennung vor und nach der Signatur; kostenlose Liveprobe und Wallet-Sperre bestanden.
 
 16.10.2026, Kaufstart: README erklärt jetzt den Übergang von kostenlosem Angebot zum einzeln freigegebenen Kauf: sichere lokale Wallet-Konfiguration, Base-USDC, Aufrufgrenze und erforderlicher MCP-Neustart. Gepinntes Beispiel bleibt auf 0.3.2 und startet mit gesperrten Zahlungen. Nur Dokumentation, keine Paketveröffentlichung oder neue Zahlung. Glama-Releasezuordnung weiterhin Gegenstand von Supportticket 146125547.
+
+27.10.2026, Release 0.3.3: Elf generische Tool-Namen ersetzt (z. B. `board_jobs`, `analytics_site`, `service_status`, `agent_exchange`), doppeltes „(free)“ in 25 Beschreibungen entfernt. Push `3cbb73b..023c4d1`, npm publish mit 2FA-Bestätigung durch Markus. Belege: npm dist-tags latest 0.3.3, dist.shasum `34bf49efc6f635c303a6adaddf53e7dbb54d2f21` gleich lokalem Archiv, `cmp` bytegleich, Kontrollprobe 0.3.2 weicht ab; frisch installiertes Paket listet 78 Tools ohne Wallet, 0 doppelte „(free)“. Glama und MCP Registry noch auf 0.3.2.
