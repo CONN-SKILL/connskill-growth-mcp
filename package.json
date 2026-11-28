@@ -1,6 +1,6 @@
 {
   "name": "@connskill/mcp-growth-services",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Keyword Metrics and modeled AI search demand for AI agents. Compare Google Ads volume, CPC and question-demand signals; approved x402 calls in USDC on Base.",
   "type": "module",
   "bin": {
@@ -12,9 +12,9 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.1",
     "viem": "^2.55.0",
-    "@x402/fetch": "2.17.0",
-    "@x402/core": "2.17.0",
-    "@x402/evm": "2.17.0"
+    "@x402/fetch": "2.30.0",
+    "@x402/core": "2.30.0",
+    "@x402/evm": "2.30.0"
   },
   "keywords": [
     "agents",

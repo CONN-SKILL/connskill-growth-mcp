@@ -1,6 +1,8 @@
 # CONNSKILL Growth Services MCP
 
-Stand: 27.10.2026. Version 0.3.3 auf GitHub (`023c4d1`) und npm veröffentlicht; npm latest 0.3.3, heruntergeladenes Archiv bytegleich zum lokal gepackten (shasum `34bf49ef`). Das veröffentlichte Paket liefert 78 Tools mit klaren Namen und ohne doppeltes „(free)“. MCP Registry latest 0.3.3 seit 14:03 (Login per GitHub-Gerätecode durch Markus). Glama zeigte um 12:52 und 14:05 noch die README von 0.3.2. Kein realer Zahlungstest in diesem Distributionsrelease.
+Stand: 28.11.2026. Version 0.3.4 auf npm veröffentlicht (Markus mit 2FA-Bestätigung im Browser), npm latest 0.3.4, heruntergeladenes Archiv bytegleich zum vorbereiteten (SHA-256 `681872a4…18d6`, shasum `d6a8d4fe`). Sicherheitsupdate: x402 core, fetch und evm 2.30.0, transitives `hono` per audit fix, Audit 0 Befunde. Spiegel an den npm-Inhalt angeglichen (alle 14 Paketdateien gleich), dabei die drei Solana-Skripte und der neuere `payment-client.mjs` nachgezogen, die im Spiegel seit 0.3.3 fehlten. Smoke-Test im Spiegel bestanden.
+
+Vorheriger Stand 27.10.2026: Version 0.3.3 auf GitHub (`023c4d1`) und npm veröffentlicht; npm latest 0.3.3, heruntergeladenes Archiv bytegleich zum lokal gepackten (shasum `34bf49ef`). Das veröffentlichte Paket liefert 78 Tools mit klaren Namen und ohne doppeltes „(free)“. MCP Registry latest 0.3.3 seit 14:03 (Login per GitHub-Gerätecode durch Markus). Glama zeigte um 12:52 und 14:05 noch die README von 0.3.2. Kein realer Zahlungstest in diesem Distributionsrelease.
 
 Vorheriger Stand 16.10.2026: Version 0.3.2 auf GitHub, npm und MCP Registry, npm-Archiv bytegleich zu 114a04f.
 

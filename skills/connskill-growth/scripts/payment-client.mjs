@@ -1,5 +1,7 @@
 // One origin-bound x402 v2 buyer. SDKs load only when payment is explicitly enabled.
 import crypto from 'node:crypto';
+const SOLANA_DEVNET = 'solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1';
+const SOLANA_USDC = '4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU';
 
 export const BASE_NETWORK = 'eip155:8453';
 export const BASE_USDC = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
@@ -83,10 +85,28 @@ function publicContentType(value) {
   return ['application/json','application/problem+json','text/plain','text/markdown','text/html'].includes(type)?type:'application/octet-stream';
 }
 
-export function createPaymentClient({origin,maxUsd='1.00',payTo,signer=null,attemptStore=null,fetchImpl=globalThis.fetch,
+export function createPaymentClient({origin,maxUsd='1.00',networkPreference=BASE_NETWORK,assetPreference=BASE_USDC,limitsByNetworkAsset=null,payTo,signer=null,attemptStore=null,fetchImpl=globalThis.fetch,
   timeoutMs=90000,maxResponseBytes=1048576,maxRequestBytes=65536,
-  transportPolicy={allowLoopbackHttp:false}}={}) {
-  const allowedOrigin=parseOrigin(origin,transportPolicy?.allowLoopbackHttp===true),cap=parseMaxUsd(maxUsd);
+  transportPolicy={allowLoopbackHttp:false},solana=null}={}) {
+  if (networkPreference === SOLANA_DEVNET && solana?.enabled === true) {
+    if (assetPreference !== SOLANA_USDC) fail('payment_network_asset_not_enabled');
+    const key = SOLANA_DEVNET + ':' + SOLANA_USDC;
+    if (!object(limitsByNetworkAsset) || !Object.hasOwn(limitsByNetworkAsset, key)) fail('payment_network_asset_limit_required');
+    const cap = parseMaxUsd(maxUsd), scoped = parseMaxUsd(limitsByNetworkAsset[key]);
+    const config = { enabled: true, origin, maxUsd, networkPreference, assetPreference, limitsByNetworkAsset: { ...limitsByNetworkAsset }, payTo, signer, attemptStore, fetchImpl,
+      timeoutMs, maxResponseBytes, maxRequestBytes, feePayer: solana.feePayer, rpcUrl: solana.rpcUrl,
+      chainContextProvider: solana.chainContextProvider, sdkLoader: solana.sdkLoader };
+    // Keep the standalone Base helper dependency-free. SVM code loads only for its explicit lane.
+    let client;
+    return Object.freeze({ origin, network: SOLANA_DEVNET, asset: SOLANA_USDC, maxAtomic: cap < scoped ? cap : scoped,
+      async request(...args) { client ||= import('./payment-client-solana.mjs').then(m => m.createSolanaPaymentClient(config)); return (await client).request(...args); } });
+  }
+  if (networkPreference !== BASE_NETWORK || !sameAddress(assetPreference, BASE_USDC)) fail('payment_network_asset_not_enabled');
+  const limitKey = BASE_NETWORK + ':' + BASE_USDC.toLowerCase();
+  if (limitsByNetworkAsset !== null && (!object(limitsByNetworkAsset) || !Object.hasOwn(limitsByNetworkAsset, limitKey))) fail('payment_network_asset_limit_required');
+  const configuredCap = parseMaxUsd(maxUsd);
+  const scopedCap = limitsByNetworkAsset === null ? configuredCap : parseMaxUsd(limitsByNetworkAsset[limitKey]);
+  const allowedOrigin=parseOrigin(origin,transportPolicy?.allowLoopbackHttp===true),cap=scopedCap < configuredCap ? scopedCap : configuredCap;
   if (payTo!==undefined && (typeof payTo!=='string'||!ADDRESS.test(payTo))) fail('payment_recipient_invalid');
   if (typeof fetchImpl!=='function' || !Number.isSafeInteger(timeoutMs)||timeoutMs<10||timeoutMs>120000 ||
     !Number.isSafeInteger(maxResponseBytes)||maxResponseBytes<1||maxResponseBytes>1048576 ||
